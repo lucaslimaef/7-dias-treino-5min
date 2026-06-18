@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>7 Dias de Treino de 5 Minutos — Para Quem Nunca Treinou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #000; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: #f4f0ff; }
+
+  /* ---------- PÁGINA: grid 3 linhas (header | content | footer) ---------- */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 10mm 13mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 4mm;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(176,38,255,0.22), transparent 55%),
+      radial-gradient(110% 70% at 0% 100%, rgba(125,30,210,0.16), transparent 60%),
+      linear-gradient(180deg, #0a0214 0%, #050008 100%);
+  }
+  .page:last-child { page-break-after: auto; }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(55% 35% at 50% 0%, rgba(176,38,255,0.30), transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .page > * { position: relative; z-index: 1; }
+
+  /* ---------- TOPO ---------- */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 10pt;
+    letter-spacing: 0.18em;
+    color: #d9bfff;
+    text-transform: uppercase;
+  }
+  .brand .dot { color: #b026ff; }
+  .pageno {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #8a6bb8;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---------- RODAPÉ ---------- */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5pt;
+    color: #6a4d99;
+    letter-spacing: 0.1em;
+    padding-top: 4mm;
+    border-top: 0.5pt solid rgba(176,38,255,0.18);
+  }
+  .footer .ig { color: #b9a4dd; font-weight: 600; }
+  .footer .site { color: #d9bfff; font-weight: 700; }
+
+  /* ---------- MAIN das páginas de dia ----------
+     SEM flex:1 nos filhos — assim a tip vem colada nos exercícios,
+     sem buraco fantasma quando sobra espaço. Tamanhos pensados pra
+     PDF lido no celular (largura A4 reduz pra ~70% na tela). */
+  .day-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+    min-height: 0;
+  }
+
+  .hero { padding-top: 1mm; }
+  .day-tag {
+    display: inline-block;
+    padding: 5pt 13pt;
+    background: linear-gradient(90deg, #b026ff 0%, #6a00cc 100%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 9.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    box-shadow: 0 1pt 3pt rgba(0,0,0,0.4);
+  }
+  .day-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 7mm;
+    margin-top: 3mm;
+  }
+  .day-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 48pt;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    background: linear-gradient(180deg, #ffffff 0%, #cba6ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    flex-shrink: 0;
+  }
+  .day-title-wrap { flex: 1; }
+  .day-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 22pt;
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .day-sub {
+    font-size: 10.5pt;
+    color: #b9a4dd;
+    margin-top: 3mm;
+    line-height: 1.4;
+  }
+
+  /* ---------- LISTA DE EXERCÍCIOS ---------- */
+  .exercises {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5mm;
+  }
+  .ex {
+    display: grid;
+    grid-template-columns: 17mm 1fr;
+    gap: 4mm;
+    padding: 3mm 4mm;
+    background: linear-gradient(135deg, rgba(176,38,255,0.10) 0%, rgba(176,38,255,0.02) 100%);
+    border-radius: 3mm;
+    border: 0.5pt solid rgba(176,38,255,0.25);
+  }
+  .ex .time {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15pt;
+    color: #d99dff;
+    line-height: 1;
+    align-self: center;
+  }
+  .ex .time small {
+    display: block;
+    font-size: 7.5pt;
+    color: #8a6bb8;
+    letter-spacing: 0.12em;
+    margin-top: 3pt;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .ex .body { min-width: 0; }
+  .ex .body h3 {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.8mm;
+    letter-spacing: -0.01em;
+  }
+  .ex .body .how {
+    font-size: 9.5pt;
+    color: #c8b8e0;
+    line-height: 1.35;
+    margin-bottom: 2mm;
+  }
+  .levels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5mm;
+  }
+  .lvl {
+    padding: 2mm 3mm;
+    border-radius: 2mm;
+    font-size: 8.5pt;
+    line-height: 1.3;
+    color: #e6dcff;
+  }
+  .lvl.basic {
+    background: rgba(255,255,255,0.04);
+    border-left: 2pt solid #6bc97a;
+  }
+  .lvl.adv {
+    background: rgba(255,255,255,0.04);
+    border-left: 2pt solid #ff6bff;
+  }
+  .lvl .ltag {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1mm;
+  }
+  .lvl.basic .ltag { color: #6bc97a; }
+  .lvl.adv .ltag { color: #ff6bff; }
+
+  /* ---------- TIP ---------- */
+  .tip {
+    padding: 4mm 5.5mm;
+    background: linear-gradient(135deg, rgba(176,38,255,0.18) 0%, rgba(106,0,204,0.08) 100%);
+    border-radius: 3mm;
+    border-left: 3pt solid #b026ff;
+  }
+  .tip .label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #b026ff;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.2mm;
+  }
+  .tip .text {
+    font-size: 11pt;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.35;
+    font-style: italic;
+  }
+
+  /* ================== CAPA ================== */
+  .cover-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6mm;
+  }
+  .kicker {
+    display: inline-block;
+    padding: 5pt 12pt;
+    background: rgba(176,38,255,0.15);
+    border: 0.5pt solid #b026ff;
+    color: #d9bfff;
+    font-weight: 700;
+    font-size: 9pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 999px;
+  }
+  .cover h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 46pt;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  .cover h1 .neon {
+    color: #ff6bff;
+  }
+  .cover .lead {
+    font-size: 13pt;
+    color: #c8b8e0;
+    line-height: 1.5;
+    max-width: 165mm;
+  }
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+    margin-top: 2mm;
+  }
+  .checklist li {
+    font-size: 13pt;
+    color: #f4f0ff;
+    font-weight: 600;
+  }
+  .checklist li .ck {
+    display: inline-block;
+    width: 8mm;
+    height: 8mm;
+    line-height: 8mm;
+    text-align: center;
+    border-radius: 50%;
+    background: #b026ff;
+    color: #fff;
+    font-weight: 900;
+    font-size: 11pt;
+    vertical-align: middle;
+    margin-right: 4mm;
+  }
+  .checklist li .ck-text {
+    vertical-align: middle;
+  }
+
+  /* ================== CTA FINAL ================== */
+  .cta-main {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 5mm;
+  }
+  .cta-hero {
+    font-family: 'Inter', sans-serif;
+    font-size: 28pt;
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-top: 2mm;
+  }
+  .cta-hero .neon {
+    background: linear-gradient(90deg, #b026ff, #ff6bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .cta-lead {
+    font-size: 11pt;
+    color: #c8b8e0;
+    line-height: 1.5;
+    max-width: 170mm;
+  }
+  .cta-lead strong { color: #fff; }
+  .paths {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    align-content: start;
+  }
+  .path {
+    padding: 6mm 6mm;
+    border-radius: 5mm;
+    background: linear-gradient(135deg, rgba(176,38,255,0.18) 0%, rgba(20,0,40,0.4) 100%);
+    border: 0.5pt solid rgba(176,38,255,0.4);
+    display: flex;
+    flex-direction: column;
+  }
+  .path .ptag {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #b026ff;
+    text-transform: uppercase;
+    margin-bottom: 2.5mm;
+  }
+  .path h2 {
+    font-size: 16pt;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 3mm;
+    letter-spacing: -0.02em;
+  }
+  .path p {
+    font-size: 10pt;
+    color: #c8b8e0;
+    line-height: 1.45;
+    margin-bottom: 5mm;
+    flex: 1;
+  }
+  .path .url {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    padding: 3mm 5mm;
+    background: linear-gradient(90deg, #b026ff 0%, #6a00cc 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 10pt;
+    letter-spacing: 0.04em;
+    border-radius: 999px;
+    box-shadow: 0 1pt 3pt rgba(0,0,0,0.4);
+    text-decoration: none;
+    text-align: center;
+  }
+  .signoff {
+    text-align: center;
+    font-size: 10pt;
+    color: #b9a4dd;
+    font-style: italic;
+    padding-top: 2mm;
+  }
+  .signoff strong { color: #fff; font-style: normal; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<section class="page cover">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">CAPA</div>
+  </div>
+
+  <div class="cover-main">
+    <span class="kicker">PROMETI NOS REELS · TÔ ENTREGANDO AQUI</span>
+    <h1>7 DIAS<br>DE TREINO<br><span class="neon">DE 5 MINUTOS.</span></h1>
+    <p class="lead">Pra quem nunca treinou. Pra quem não tem tempo. Pra quem já tentou e desistiu. Essa semana é o seu reset — sem academia, sem equipamento, sem desculpa. E cada exercício vem com versão <strong style="color:#6bc97a;">BÁSICO</strong> e versão <strong style="color:#ff6bff;">AVANÇADO</strong>, pra evoluir no seu ritmo.</p>
+    <ul class="checklist">
+      <li><span class="ck">✓</span><span class="ck-text">5 minutos por dia. Só isso.</span></li>
+      <li><span class="ck">✓</span><span class="ck-text">Zero equipamento. Faz na sua sala.</span></li>
+      <li><span class="ck">✓</span><span class="ck-text">Progressão pensada do dia 1 ao 7.</span></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 1 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">01 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">SEGUNDA · QUEBRA-GELO</span>
+      <div class="day-row">
+        <div class="day-num">01</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">Voltar a mover<br>o corpo.</h1>
+        </div>
+      </div>
+      <p class="day-sub">Mobilidade total, zero impacto. Hoje o objetivo é simples: aparecer. Sem intensidade, sem dor — só voltar a habitar o seu corpo.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Marcha no lugar</h3>
+          <p class="how">Joelhos subindo, braços acompanhando como se você estivesse andando.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Marcha lenta, joelho na altura do quadril, mão na parede se precisar de equilíbrio.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Joelho acima do quadril, ritmo de corrida estacionária, braços bombeando forte.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Círculo de braços</h3>
+          <p class="how">30s pra frente, 30s pra trás. Amplitude grande, ombros relaxados.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Círculos pequenos e lentos, sentado se sentir tontura em pé.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Círculos amplos com pesinhos (ou garrafas de 500ml) nas mãos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Agachamento na cadeira</h3>
+          <p class="how">Senta e levanta de uma cadeira firme, sem usar os braços. ~10 repetições.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Pode se apoiar nos braços da cadeira pra subir. Desce devagar.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Sem cadeira: agachamento livre até a coxa ficar paralela ao chão.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Inclinação lateral em pé</h3>
+          <p class="how">Braço estendido por cima da cabeça, inclina o tronco. 30s cada lado.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Inclinação curta, mão livre apoiada na cintura pra estabilizar.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Inclinação máxima + giro do tronco pra abrir ainda mais a lateral.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Respiração + pescoço</h3>
+          <p class="how">Inspira pelo nariz 4s, expira pela boca 6s. Roda o pescoço devagar.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Sentado, olhos fechados. Só rotação leve, sem forçar.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Em pé, adiciona alongamento de trapézio (mão na cabeça puxando levemente).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Hoje o único objetivo é APARECER. Velocidade, intensidade, suor — nada disso importa no dia 1. O que importa é começar."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 2 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">02 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">TERÇA · PERNAS</span>
+      <div class="day-row">
+        <div class="day-num">02</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">Pernas fortes,<br>coluna leve.</h1>
+        </div>
+      </div>
+      <p class="day-sub">A maioria das dores lombares começa em pernas fracas. Hoje a gente ativa a base — sem agachar fundo, sem pressa.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Agachamento na cadeira</h3>
+          <p class="how">3 séries de 8 repetições. Senta devagar, sobe com força nos calcanhares.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Cadeira mais alta (almofada em cima ajuda). Use os braços pra subir.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Agachamento búlgaro: um pé pra trás apoiado na cadeira. 8 reps de cada perna.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Ponte de glúteo</h3>
+          <p class="how">Deitado, pés no chão, sobe o quadril e segura 2s no topo. ~15 reps.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Amplitude curta, só até onde sentir o glúteo apertar, sem dor lombar.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Ponte unilateral: uma perna estendida no ar, sobe e desce só com a outra.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Elevação de panturrilha</h3>
+          <p class="how">Em pé, mão na parede pra equilíbrio. Sobe na ponta dos pés, desce devagar. ~25 reps.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Com dois pés no chão, amplitude pequena, sem pressa.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Em um pé só (alterna), borda de um degrau pra amplitude máxima.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Marcha acelerada</h3>
+          <p class="how">Mesma marcha do dia 1, mas com mais ritmo. Joelho alto, coração acelerando.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Ritmo de caminhada rápida. Pare se ficar ofegante demais.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Skipping: pula de leve a cada passo, joelho na altura do peito.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Alongamento de pernas</h3>
+          <p class="how">30s quadríceps em pé (puxa o pé pro glúteo) + 30s posterior (sentado, alcança os pés).</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Apoio na parede. Posterior sentado com joelho dobrado.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Sem apoio + posterior em pé com a perna na cadeira.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Pernas fortes não são vaidade — são prevenção. Quem tem perna firme aos 40 anda sem dor aos 70."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 3 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">03 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">QUARTA · CORE</span>
+      <div class="day-row">
+        <div class="day-num">03</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">Centro firme,<br>postura nova.</h1>
+        </div>
+      </div>
+      <p class="day-sub">Core não é barriga seca — é a sua coluna estabilizada. 5 minutos trabalhando o centro mudam como você senta, anda e dorme.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Prancha</h3>
+          <p class="how">Apoia antebraços e pés (ou joelhos). Corpo reto, barriga contraída.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Prancha de joelhos. 30s + 10s descanso + 20s.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Prancha completa nos pés + alterna elevação de uma perna a cada 5s.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Abdominal supra</h3>
+          <p class="how">Deitado, joelhos dobrados, mãos no peito. Levanta só os ombros do chão. ~15 reps.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Pernas apoiadas em uma cadeira (joelhos a 90°), amplitude curta.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Mãos atrás da cabeça + leva o cotovelo ao joelho oposto (bicicleta).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Dead bug</h3>
+          <p class="how">Deitado, braços pro teto, joelhos a 90°. Alterna braço direito + perna esquerda.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Só estende a perna (joelho dobrado), sem mexer os braços.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Perna totalmente estendida quase tocando o chão + braço oposto atrás da cabeça.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Ponte com perna alternada</h3>
+          <p class="how">Como a ponte normal, mas no topo levanta uma perna por 2s, troca.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Só faz a ponte normal, sem levantar perna. Foca em apertar o glúteo.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Marcha de glúteo: alterna 10 elevações de cada perna no topo.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Gato-vaca</h3>
+          <p class="how">De quatro. Arqueia pra cima (gato), depois afunda (vaca). 10 ciclos lentos.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Amplitude pequena, foco em respirar fundo a cada movimento.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Adiciona rotação: estende braço direito pro lado, troca. 5 ciclos cada.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Você não precisa de mil abdominais por dia. Precisa de 5 minutos usando o core como ele foi feito pra ser usado: estabilizando."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 4 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">04 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">QUINTA · CARDIO LEVE</span>
+      <div class="day-row">
+        <div class="day-num">04</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">Coração batendo.<br>Joelhos felizes.</h1>
+        </div>
+      </div>
+      <p class="day-sub">Cardio de baixo impacto: faz o sangue circular sem castigar as articulações. No fim, você deve estar respirando mais fundo — não esgotado.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Marcha rápida com braço</h3>
+          <p class="how">Marcha no lugar com ritmo acelerado, braços bombeando como se você corresse.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Marcha em ritmo de caminhada rápida, sem subir muito o joelho.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Corrida estacionária com joelho alto + chuta o calcanhar até o glúteo a cada 5s.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Step touch lateral</h3>
+          <p class="how">Passo pro lado direito + toca o pé esquerdo. Troca. Como aquecimento de futebol.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Passos pequenos, sem pular. Mãos na cintura.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Passo amplo + meio agachamento a cada toque. Braços abertos.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Polichinelo modificado</h3>
+          <p class="how">Só os braços abrem e fecham. Os pés alternam pro lado (sem pulo).</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Versão que está escrita acima. Sem impacto nos joelhos.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Polichinelo completo com pulo, braços indo até acima da cabeça.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Boxe no ar</h3>
+          <p class="how">Pés afastados, semi-agachado. Soca pra frente alternando os braços. Roda o tronco.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Em pé, sem agachar. Socos lentos, foco em rodar o tronco.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Adiciona dois socos pra cima (uppercut) a cada 4 jabs. Ritmo forte.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Caminhada lenta + respiração</h3>
+          <p class="how">Anda pela sala devagar, respira fundo. Diminui os batimentos.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Mãos na cintura, respiração 4s inspira / 4s expira.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Adiciona alongamento dinâmico: chuta o calcanhar pra trás a cada passo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Suar 5 minutos vale mais do que sonhar 1 hora com o treino ideal. Hoje você fez cardio — essa é a verdade que conta."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 5 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">05 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">SEXTA · SUPERIORES</span>
+      <div class="day-row">
+        <div class="day-num">05</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">Ombro pra trás.<br>Peito aberto.</h1>
+        </div>
+      </div>
+      <p class="day-sub">Você passa o dia sentado. Hoje a gente recupera a postura que o sofá e o celular roubam de você.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Flexão na parede</h3>
+          <p class="how">Pés a uns 50cm da parede. Mãos na altura do peito. Empurra a parede 12-15x.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Pés mais perto da parede. Movimento curto e controlado.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Flexão no chão (joelhos apoiados) ou flexão completa nos pés.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Remada com toalha</h3>
+          <p class="how">Toalha enrolada na maçaneta. Inclina o corpo pra trás, puxa a toalha até o peito. ~15 reps.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Inclinação pequena. Use a porta firme ou um poste fixo.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Inclinação maior (corpo mais paralelo ao chão) ou faça com mochila pesada.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Elevação lateral</h3>
+          <p class="how">Garrafas d'água nas mãos. Levanta os braços até a altura do ombro. ~12 reps.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Sem peso. Foco em parar exatamente na altura do ombro.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Garrafa de 1.5L + segura 2s no topo de cada repetição.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Tríceps na cadeira</h3>
+          <p class="how">Mãos na borda da cadeira, pés à frente. Desce o quadril dobrando os cotovelos. ~10 reps.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Joelhos dobrados (pés bem próximos ao corpo). Amplitude curta.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Pernas estendidas + pés apoiados em outra cadeira (quadril no ar).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Alongamento de peito na parede</h3>
+          <p class="how">Braço estendido contra a parede, gira o tronco pro lado oposto. 30s cada lado.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Rotação pequena, sem forçar. Só sente o peitoral abrir.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Rotação máxima + braço mais alto (45°) pra alongar a parte superior do peito.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Postura é beleza. Costas fortes mudam a sua imagem em semanas — sem você perder um quilo sequer."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 6 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">06 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">SÁBADO · FULL BODY EMOM</span>
+      <div class="day-row">
+        <div class="day-num">06</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">5 minutos.<br>Tudo que você aprendeu.</h1>
+        </div>
+      </div>
+      <p class="day-sub">EMOM = Every Minute On the Minute. Faz UM exercício por minuto, descansa o que sobrar dentro do mesmo minuto. Quanto mais rápido você fizer, mais descanso ganha.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">MIN 1<small>reps</small></div>
+        <div class="body">
+          <h3>10 agachamentos</h3>
+          <p class="how">Senta e levanta com controle. Descansa o resto do minuto.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>8 agachamentos na cadeira, com apoio dos braços se precisar.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>15 agachamentos livres + 2s de pausa embaixo em cada um.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">MIN 2<small>reps</small></div>
+        <div class="body">
+          <h3>8 flexões</h3>
+          <p class="how">Na parede ou no chão. Empurra com força.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>10 flexões na parede, pés bem próximos.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>12 flexões completas no chão (joelhos ou pés).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">MIN 3<small>tempo</small></div>
+        <div class="body">
+          <h3>20s de prancha</h3>
+          <p class="how">Aguenta firme. Barriga contraída. Descansa 40s.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>15s de prancha de joelhos.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>40s de prancha completa + eleva uma perna por 5s no fim.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">MIN 4<small>tempo</small></div>
+        <div class="body">
+          <h3>30s de marcha rápida</h3>
+          <p class="how">Joelhos altos, braços bombeando. Pega no ritmo.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>30s de marcha em ritmo de caminhada rápida.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>30s de polichinelo completo OU skipping com joelho alto.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">MIN 5<small>reps</small></div>
+        <div class="body">
+          <h3>10 pontes de glúteo</h3>
+          <p class="how">Aperta o glúteo no topo. Última série — entrega tudo.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>10 pontes normais, 2s de pausa no topo.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>10 pontes unilaterais (5 com cada perna).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Hoje você provou que dá conta de tudo. Amanhã descansa — não porque merece (merece), mas porque o corpo cresce no descanso."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== DIA 7 ===================== -->
+<section class="page">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">07 / 07</div>
+  </div>
+
+  <div class="day-main">
+    <div class="hero">
+      <span class="day-tag">DOMINGO · RECOVERY</span>
+      <div class="day-row">
+        <div class="day-num">07</div>
+        <div class="day-title-wrap">
+          <h1 class="day-title">Descansar<br>também é treinar.</h1>
+        </div>
+      </div>
+      <p class="day-sub">5 minutos de alongamento e respiração. Não é pausa — é parte do plano. É aqui que o corpo se reconstrói.</p>
+    </div>
+
+    <div class="exercises">
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Gato-vaca lento</h3>
+          <p class="how">De quatro. 10 ciclos bem devagar. Sente cada vértebra se mover.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Amplitude pequena, foco só em respirar fundo.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Adiciona "agulha enfiada": passa o braço por baixo do outro, alonga ombro.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Alongamento de posterior</h3>
+          <p class="how">Sentado, pernas estendidas, tenta alcançar os pés sem forçar. Respira.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Pernas levemente dobradas. Alcança onde for confortável.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Em pé, pernas estendidas, mãos no chão (ou perto dele) por 1 minuto inteiro.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Pombo (glúteo)</h3>
+          <p class="how">Sentado, cruza um tornozelo sobre o joelho oposto e inclina o tronco pra frente. 30s cada lado.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Sentado em uma cadeira, sem se inclinar muito.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Pombo no chão: perna da frente dobrada, traseira estendida, tronco pra frente.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Torção de coluna deitado</h3>
+          <p class="how">De costas no chão, leva o joelho pro lado oposto. 30s cada lado.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Só uma perna dobrada, a outra estendida. Sem virar o ombro.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Vira o ombro pro lado oposto e olha pra mão estendida. Alongamento total.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex">
+        <div class="time">1:00<small>min</small></div>
+        <div class="body">
+          <h3>Respiração 4-7-8</h3>
+          <p class="how">Inspira 4s pelo nariz, segura 7s, expira 8s pela boca. 4 ciclos. Termina aqui.</p>
+          <div class="levels">
+            <div class="lvl basic"><span class="ltag">BÁSICO</span>Se 7s for muito, faz 4-4-6. O importante é expirar mais que inspira.</div>
+            <div class="lvl adv"><span class="ltag">AVANÇADO</span>Faz 8 ciclos completos, sentado em posição de meditação.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="label">Dica do Lucas</div>
+      <div class="text">"Você terminou a semana. Agora a pergunta de verdade: e a próxima? É aí que a maioria para — e é exatamente aí que eu entro."</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="page cta">
+  <div class="top">
+    <div class="brand">LUCAS LIMA<span class="dot">.</span> PERSONAL TRAINER</div>
+    <div class="pageno">PRÓXIMO PASSO</div>
+  </div>
+
+  <div class="cta-main">
+    <div>
+      <span class="day-tag">CHEGOU AO FIM. E AGORA?</span>
+      <h1 class="cta-hero">Quer um acompanhamento<br><span class="neon">mais específico</span><br>pra não desistir?</h1>
+    </div>
+
+    <p class="cta-lead">Essa semana provou uma coisa: <strong>você consegue</strong>. Mas 5 minutos por dia é o ponto de partida — não o destino. A diferença entre quem desiste e quem transforma o corpo está no <strong>acompanhamento</strong>. Escolhe um dos dois caminhos:</p>
+
+    <div class="paths">
+      <div class="path">
+        <span class="ptag">CAMINHO 1 · 1-A-1</span>
+        <h2>Consultoria com avaliação inicial</h2>
+        <p>Pra quem quer um plano feito sob medida, acompanhamento próximo e alguém te cobrando toda semana. Começa por uma avaliação onde eu entendo seu histórico, objetivos e rotina — e desenho a partir daí.</p>
+        <a class="url" href="https://ptlucaslima.pt/avaliacao-inicial">ptlucaslima.pt/avaliacao-inicial</a>
+      </div>
+
+      <div class="path">
+        <span class="ptag">CAMINHO 2 · AUTÔNOMO</span>
+        <h2>Treino Express</h2>
+        <p>A evolução natural desse PDF. Treinos curtos, progressivos, com vídeo de execução — pra fazer em casa, no seu ritmo, sem academia. Pra quem prefere autonomia mas não quer treinar no escuro.</p>
+        <a class="url" href="https://ptlucaslima.pt/treino-express">ptlucaslima.pt/treino-express</a>
+      </div>
+    </div>
+
+    <p class="signoff">Em qualquer dos caminhos — <strong>eu tô do outro lado.</strong><br>Lucas Lima · @personaltrainerlucaslima</p>
+  </div>
+
+  <div class="footer">
+    <span class="ig">@personaltrainerlucaslima</span>
+    <span class="site">ptlucaslima.pt</span>
+  </div>
+</section>
+
+</body>
+</html>
